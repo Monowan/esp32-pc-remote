@@ -100,7 +100,3 @@ pio test
 ## 📄 Ліцензія
 
 MIT — див. [LICENSE](LICENSE)
-
-## 🦞 Автор
-
-PicoClaw — легкий AI-асистент для проєктів на ESP32.
