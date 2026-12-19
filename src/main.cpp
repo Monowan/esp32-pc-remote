@@ -585,89 +585,89 @@ void setupWifiSta() {
 //// ==================== Telegram ====================
 //// Disabled: UniversalTelegramBot library not available on PlatformIO
 ///*
-//void sendTelegramMessage(const String &text) {
-//  if (!bot || strlen(config.telegram_chat_id) == 0) return;
+////void sendTelegramMessage(const String &text) {
+////  if (!bot || strlen(config.telegram_chat_id) == 0) return;
+////  
+//  bool result = bot->sendMessage(config.telegram_chat_id, text, "");
+//  if (!result) {
+//    Serial.println("Failed to send Telegram message");
+//  }
+//}
+//
+//void handleTelegramMessages() {
+//  if (!bot) return;
 //  
-  bool result = bot->sendMessage(config.telegram_chat_id, text, "");
-  if (!result) {
-    Serial.println("Failed to send Telegram message");
-  }
-}
-
-void handleTelegramMessages() {
-  if (!bot) return;
-  
-  int numNewMessages = bot->getUpdates(bot->last_message_received + 1);
-  
-  while (numNewMessages) {
-    for (int i = 0; i < numNewMessages; i++) {
-      String chatId = bot->messages[i].chat_id;
-      String text = bot->messages[i].text;
-      String fromName = bot->messages[i].from_name;
-      
-      if (strlen(config.telegram_chat_id) > 0 && chatId != config.telegram_chat_id) {
-        bot->sendMessage(chatId, "⛔ Доступ заборонений", "");
-        continue;
-      // }
-      
-      if (text == "/start" || text == "/help") {
-        String help = "🤖 ESP32 PC Remote Bot\n\n";
-        help += "/power - Ввімкнути ПК\n";
-        help += "/volume - Гучність +\n";
-        help += "/pause - Пауза\n";
-        help += "/fullscreen - Повноекранний режим\n";
-        help += "/video <url> - Відкрити відео на ПК\n";
-        help += "/timer <хвилин> - Таймер вимкнення\n";
-        help += "/status - Статус пристрою";
-        bot->sendMessage(chatId, help, "");
-      } else if (text == "/power") {
-        executeHidCommand("POWER_ON");
-        bot->sendMessage(chatId, "✅ Команда: Ввімкнути ПК", "");
-      } else if (text == "/volume") {
-        executeHidCommand("VOLUME_UP");
-        bot->sendMessage(chatId, "🔊 Команда: Гучність +", "");
-      } else if (text == "/pause") {
-        executeHidCommand("PAUSE");
-        bot->sendMessage(chatId, "⏸ Команда: Пауза", "");
-      } else if (text == "/fullscreen") {
-        executeHidCommand("FULLSCREEN");
-        bot->sendMessage(chatId, "🖥 Команда: Повноекранний режим", "");
-      } else if (text.startsWith("/video ")) {
-        String url = text.substring(7);
-        executeHidCommand("OPEN_VIDEO", url);
-        bot->sendMessage(chatId, "🎬 Відкриваю відео: " + url, "");
-      } else if (text.startsWith("/timer ")) {
-        String minutesStr = text.substring(7);
-        int minutes = minutesStr.toInt();
-        if (minutes > 0) {
-          config.shutdown_timer_sec = minutes * 60;
-          bot->sendMessage(chatId, "⏰ Таймер вимкнення: " + String(minutes) + " хвилин", "");
-        } else {
-          bot->sendMessage(chatId, "❌ Невірний формат. Використовуйте: /timer 30", "");
-        // }
-      } else if (text == "/status") {
-        String status = "📊 Статус ESP32:\n";
-        status += "• WiFi: " + String((currentMode == MODE_STA) ? "Підключено" : "Точка доступу") + "\n";
-        status += "• IP: " + WiFi.localIP().toString() + "\n";
-        status += "• USB HID: " + String(usbReady ? "Активний" : "Неактивний") + "\n";
-        status += "• Heap: " + String(ESP.getFreeHeap()) + " байт";
-        bot->sendMessage(chatId, status, "");
-      // }
-    // }
-    
-    numNewMessages = bot->getUpdates(bot->last_message_received + 1);
-  }
-}
-*/
-
-// ==================== Config Persistence ====================
-#include <Preferences.h>
-Preferences preferences;
-
-void saveConfig() {
-  preferences.begin("pc-remote", false);
-  preferences.putBytes("config", &config, sizeof(config));
-  preferences.end();
+//  int numNewMessages = bot->getUpdates(bot->last_message_received + 1);
+//  
+//  while (numNewMessages) {
+//    for (int i = 0; i < numNewMessages; i++) {
+//      String chatId = bot->messages[i].chat_id;
+//      String text = bot->messages[i].text;
+//      String fromName = bot->messages[i].from_name;
+//      
+//      if (strlen(config.telegram_chat_id) > 0 && chatId != config.telegram_chat_id) {
+//        bot->sendMessage(chatId, "⛔ Доступ заборонений", "");
+//        continue;
+//      // }
+//      
+//      if (text == "/start" || text == "/help") {
+//        String help = "🤖 ESP32 PC Remote Bot\n\n";
+//        help += "/power - Ввімкнути ПК\n";
+//        help += "/volume - Гучність +\n";
+//        help += "/pause - Пауза\n";
+//        help += "/fullscreen - Повноекранний режим\n";
+//        help += "/video <url> - Відкрити відео на ПК\n";
+//        help += "/timer <хвилин> - Таймер вимкнення\n";
+//        help += "/status - Статус пристрою";
+//        bot->sendMessage(chatId, help, "");
+//      } else if (text == "/power") {
+//        executeHidCommand("POWER_ON");
+//        bot->sendMessage(chatId, "✅ Команда: Ввімкнути ПК", "");
+//      } else if (text == "/volume") {
+//        executeHidCommand("VOLUME_UP");
+//        bot->sendMessage(chatId, "🔊 Команда: Гучність +", "");
+//      } else if (text == "/pause") {
+//        executeHidCommand("PAUSE");
+//        bot->sendMessage(chatId, "⏸ Команда: Пауза", "");
+//      } else if (text == "/fullscreen") {
+//        executeHidCommand("FULLSCREEN");
+//        bot->sendMessage(chatId, "🖥 Команда: Повноекранний режим", "");
+//      } else if (text.startsWith("/video ")) {
+//        String url = text.substring(7);
+//        executeHidCommand("OPEN_VIDEO", url);
+//        bot->sendMessage(chatId, "🎬 Відкриваю відео: " + url, "");
+//      } else if (text.startsWith("/timer ")) {
+//        String minutesStr = text.substring(7);
+//        int minutes = minutesStr.toInt();
+//        if (minutes > 0) {
+//          config.shutdown_timer_sec = minutes * 60;
+//          bot->sendMessage(chatId, "⏰ Таймер вимкнення: " + String(minutes) + " хвилин", "");
+//        } else {
+//          bot->sendMessage(chatId, "❌ Невірний формат. Використовуйте: /timer 30", "");
+//        // }
+//      } else if (text == "/status") {
+//        String status = "📊 Статус ESP32:\n";
+//        status += "• WiFi: " + String((currentMode == MODE_STA) ? "Підключено" : "Точка доступу") + "\n";
+//        status += "• IP: " + WiFi.localIP().toString() + "\n";
+//        status += "• USB HID: " + String(usbReady ? "Активний" : "Неактивний") + "\n";
+//        status += "• Heap: " + String(ESP.getFreeHeap()) + " байт";
+//        bot->sendMessage(chatId, status, "");
+//      // }
+//    // }
+//    
+//    numNewMessages = bot->getUpdates(bot->last_message_received + 1);
+//  }
+//}
+//*/
+//
+//// ==================== Config Persistence ====================
+//#include <Preferences.h>
+//Preferences preferences;
+//
+//void saveConfig() {
+//  preferences.begin("pc-remote", false);
+//  preferences.putBytes("config", &config, sizeof(config));
+//  preferences.end();
   Serial.println("Config saved to Preferences");
 }
 
