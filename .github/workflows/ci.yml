@@ -58,6 +58,6 @@ jobs:
           name: Release ${{ github.run_number }}
           body: |
             Firmware build from ${{ github.sha }}
-          files: firmware-bin/*
+          files: firmware-bin/**/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
