@@ -67,8 +67,8 @@ const unsigned long HEARTBEAT_INTERVAL = 5000;
 void sendTelegramMessage(const String &text);
 void handleTelegramMessages();
 void executeHidCommand(const String &cmd, const String &param = "");
-void saveConfig();
-void loadConfig();
+//void saveConfig();
+//void loadConfig();
 void setupWifiAp();
 void setupWifiSta();
 void blinkLed(int times, int delayMs = 200);
@@ -145,7 +145,7 @@ void setup() {
 //   Serial.println("USB HID initialized");
 
   // Load saved configuration
-  loadConfig();
+//  loadConfig();
 
   // Determine WiFi mode
   if (!config.configured) {
