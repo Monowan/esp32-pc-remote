@@ -665,25 +665,25 @@ void setupWifiSta() {
 //#include <Preferences.h>
 //Preferences preferences;
 //
-//void saveConfig() {
-//  preferences.begin("pc-remote", false);
-//  preferences.putBytes("config", &config, sizeof(config));
-//  preferences.end();
-//   Serial.println("Config saved to Preferences");
-}
+////void saveConfig() {
+////  preferences.begin("pc-remote", false);
+////  preferences.putBytes("config", &config, sizeof(config));
+////  preferences.end();
+////   Serial.println("Config saved to Preferences");
+//}
 
-void loadConfig() {
-  preferences.begin("pc-remote", true);
-  size_t len = preferences.getBytes("config", &config, sizeof(config));
-  preferences.end();
-  
-  if (len == 0 || len != sizeof(config)) {
-//     Serial.println("No valid config found, using defaults");
-    config = DeviceConfig();
-  } else {
-//     Serial.println("Config loaded from Preferences");
-  }
-}
+//void loadConfig() {
+//  preferences.begin("pc-remote", true);
+//  size_t len = preferences.getBytes("config", &config, sizeof(config));
+//  preferences.end();
+//  
+//  if (len == 0 || len != sizeof(config)) {
+////     Serial.println("No valid config found, using defaults");
+//    config = DeviceConfig();
+//  } else {
+////     Serial.println("Config loaded from Preferences");
+//  }
+//}
 
 void blinkLed(int times, int delayMs) {
   for (int i = 0; i < times; i++) {
