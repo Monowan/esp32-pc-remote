@@ -44,7 +44,7 @@ const int LED_PIN = 21;  // Xiao S3 built-in LED
 
 // ==================== Global Objects ====================
 AsyncWebServer server(80);
-WiFiClientSecure telegramClient;
+WiFiClient telegramClient;
 // UniversalTelegramBot *bot = nullptr;  // Disabled: library not available on PlatformIO
 USBHIDKeyboard keyboard;
 
@@ -226,9 +226,9 @@ void setupWifiSta() {
     Serial.print("IP: ");
     Serial.println(WiFi.localIP());
     
-    if (bot) {
-      sendTelegramMessage("🖥️ ESP32 PC Remote is online!\nIP: " + WiFi.localIP().toString());
-    }
+    // if (bot) {  // Disabled: library not available
+//      sendTelegramMessage("🖥️ ESP32 PC Remote is online!\nIP: " + WiFi.localIP().toString());
+    // }
   } else {
     Serial.println("\nWiFi connection failed! Falling back to AP mode...");
     setupWifiAp();
@@ -364,15 +364,15 @@ void handleRoot(AsyncWebServerRequest *request) {
                 showMessage(result.success ? 'Команду відправлено!' : 'Помилка: ' + result.error, result.success);
             } catch (e) {
                 showMessage('Помилка з\'єднання: ' + e.message, false);
-            }
-        }
+            // }
+        // }
 
         async function sendVideoLink() {
             const url = document.getElementById('videoUrl').value;
             if (!url) {
                 showMessage('Введіть посилання', false);
                 return;
-            }
+            // }
             try {
                 const response = await fetch('/api/control', {
                     method: 'POST',
@@ -384,8 +384,8 @@ void handleRoot(AsyncWebServerRequest *request) {
                 if (result.success) document.getElementById('videoUrl').value = '';
             } catch (e) {
                 showMessage('Помилка: ' + e.message, false);
-            }
-        }
+            // }
+        // }
 
         async function setShutdownTimer() {
             const minutes = document.getElementById('shutdownTimer').value;
@@ -399,8 +399,8 @@ void handleRoot(AsyncWebServerRequest *request) {
                 showMessage(result.success ? 'Таймер встановлено!' : 'Помилка: ' + result.error, result.success);
             } catch (e) {
                 showMessage('Помилка: ' + e.message, false);
-            }
-        }
+            // }
+        // }
 
         async function saveConfig() {
             const config = {
@@ -419,8 +419,8 @@ void handleRoot(AsyncWebServerRequest *request) {
                 showMessage(result.success ? 'Налаштування збережено! Перезавантажте пристрій.' : 'Помилка: ' + result.error, result.success);
             } catch (e) {
                 showMessage('Помилка: ' + e.message, false);
-            }
-        }
+            // }
+        // }
 
         async function loadStatus() {
             try {
@@ -431,8 +431,8 @@ void handleRoot(AsyncWebServerRequest *request) {
                 document.getElementById('ipAddress').textContent = data.ip || '--.--.--.--';
             } catch (e) {
                 console.error('Status load error:', e);
-            }
-        }
+            // }
+        // }
 
         function showMessage(text, success) {
             const el = document.getElementById('message');
@@ -440,7 +440,7 @@ void handleRoot(AsyncWebServerRequest *request) {
             el.className = 'message ' + (success ? 'success' : 'error');
             el.style.display = 'block';
             setTimeout(() => { el.style.display = 'none'; }, 5000);
-        }
+        // }
 
         setInterval(loadStatus, 5000);
         loadStatus();
@@ -566,7 +566,7 @@ void handleApiControl(AsyncWebServerRequest *request) {
     } else {
       respDoc["success"] = false;
       respDoc["error"] = "Missing URL";
-    }
+    // }
   } else if (command == "shutdown_timer") {
     config.shutdown_timer_sec = minutes * 60;
     executeHidCommand("SHUTDOWN_TIMER", String(minutes));
@@ -611,7 +611,7 @@ void handleTelegramMessages() {
       if (strlen(config.telegram_chat_id) > 0 && chatId != config.telegram_chat_id) {
         bot->sendMessage(chatId, "⛔ Доступ заборонений", "");
         continue;
-      }
+      // }
       
       if (text == "/start" || text == "/help") {
         String help = "🤖 ESP32 PC Remote Bot\n\n";
@@ -647,7 +647,7 @@ void handleTelegramMessages() {
           bot->sendMessage(chatId, "⏰ Таймер вимкнення: " + String(minutes) + " хвилин", "");
         } else {
           bot->sendMessage(chatId, "❌ Невірний формат. Використовуйте: /timer 30", "");
-        }
+        // }
       } else if (text == "/status") {
         String status = "📊 Статус ESP32:\n";
         status += "• WiFi: " + String((currentMode == MODE_STA) ? "Підключено" : "Точка доступу") + "\n";
@@ -655,8 +655,8 @@ void handleTelegramMessages() {
         status += "• USB HID: " + String(usbReady ? "Активний" : "Неактивний") + "\n";
         status += "• Heap: " + String(ESP.getFreeHeap()) + " байт";
         bot->sendMessage(chatId, status, "");
-      }
-    }
+      // }
+    // }
     
     numNewMessages = bot->getUpdates(bot->last_message_received + 1);
   }
