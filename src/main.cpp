@@ -25,7 +25,7 @@
 // #include <UniversalTelegramBot.h>  // Disabled: library not available on PlatformIO
 // #include <ArduinoUnit.h>  // Disabled: library not available on PlatformIO
 #include <USB.h>
-#include <USBSerial.h>
+// #include <Serial.h>  // Disabled: not available
 #include <USBHIDKeyboard.h>
 
 // ==================== Configuration ====================
@@ -133,7 +133,7 @@ void executeHidCommand(const String &cmd, const String &param) {
 
 // ==================== Setup ====================
 void setup() {
-  USBSerial.begin(115200);
+//   Serial.begin(115200);
 
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
@@ -142,18 +142,18 @@ void setup() {
   USB.begin();
   keyboard.begin();
   usbReady = true;
-  USBSerial.println("USB HID initialized");
+//   Serial.println("USB HID initialized");
 
   // Load saved configuration
   loadConfig();
 
   // Determine WiFi mode
   if (!config.configured) {
-    USBSerial.println("No configuration found. Starting Access Point...");
+//     Serial.println("No configuration found. Starting Access Point...");
     setupWifiAp();
     currentMode = MODE_AP;
   } else {
-    USBSerial.println("Configuration found. Connecting to WiFi...");
+//     Serial.println("Configuration found. Connecting to WiFi...");
     setupWifiSta();
     currentMode = MODE_STA;
   }
@@ -167,16 +167,16 @@ void setup() {
 //  server.onNotFound(handleNotFound);
 //
 //  server.begin();
-  USBSerial.println("Web server started");
+//   Serial.println("Web server started");
 
   // Initialize Telegram bot if configured
   // if (config.configured && strlen(config.telegram_bot_token) > 0) {  // Disabled: library not available
   //   bot = new UniversalTelegramBot(config.telegram_bot_token, telegramClient);
-  //   USBSerial.println("Telegram bot initialized");
+  //   Serial.println("Telegram bot initialized");
   // }
 
   blinkLed(3, 100);
-  USBSerial.println("ESP32 PC Remote ready! USB HID active.");
+//   Serial.println("ESP32 PC Remote ready! USB HID active.");
 }
 
 // ==================== Loop ====================
@@ -205,10 +205,10 @@ void setupWifiAp() {
   WiFi.softAP(apSSID, apPassword);
   IPAddress apIP = WiFi.softAPIP();
   
-  USBSerial.print("AP SSID: ");
-  USBSerial.println(apSSID);
-  USBSerial.print("AP IP: ");
-  USBSerial.println(apIP);
+//   Serial.print("AP SSID: ");
+//   Serial.println(apSSID);
+//   Serial.print("AP IP: ");
+//   Serial.println(apIP);
 }
 
 void setupWifiSta() {
@@ -218,17 +218,17 @@ void setupWifiSta() {
   int attempts = 0;
   while (WiFi.status() != WL_CONNECTED && attempts < 20) {
     delay(500);
-    USBSerial.print(".");
+//     Serial.print(".");
     attempts++;
   }
   
   if (WiFi.status() == WL_CONNECTED) {
-    USBSerial.println("\nWiFi Connected!");
-    USBSerial.print("IP: ");
-    USBSerial.println(WiFi.localIP());
+//     Serial.println("\nWiFi Connected!");
+//     Serial.print("IP: ");
+//     Serial.println(WiFi.localIP());
     // Telegram bot disabled - library not available
   } else {
-    USBSerial.println("\nWiFi connection failed! Falling back to AP mode...");
+//     Serial.println("\nWiFi connection failed! Falling back to AP mode...");
     setupWifiAp();
     currentMode = MODE_AP;
   }
@@ -591,7 +591,7 @@ void setupWifiSta() {
 ////  
 //  bool result = bot->sendMessage(config.telegram_chat_id, text, "");
 //  if (!result) {
-//    USBSerial.println("Failed to send Telegram message");
+//    Serial.println("Failed to send Telegram message");
 //  }
 //}
 //
@@ -669,7 +669,7 @@ void setupWifiSta() {
 //  preferences.begin("pc-remote", false);
 //  preferences.putBytes("config", &config, sizeof(config));
 //  preferences.end();
-  USBSerial.println("Config saved to Preferences");
+//   Serial.println("Config saved to Preferences");
 }
 
 void loadConfig() {
@@ -678,10 +678,10 @@ void loadConfig() {
   preferences.end();
   
   if (len == 0 || len != sizeof(config)) {
-    USBSerial.println("No valid config found, using defaults");
+//     Serial.println("No valid config found, using defaults");
     config = DeviceConfig();
   } else {
-    USBSerial.println("Config loaded from Preferences");
+//     Serial.println("Config loaded from Preferences");
   }
 }
 
