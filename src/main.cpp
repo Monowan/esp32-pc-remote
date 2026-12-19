@@ -22,7 +22,7 @@
 #include <AsyncTCP.h>
 #include <ESPAsyncWebServer.h>
 #include <ArduinoJson.h>
-#include <UniversalTelegramBot.h>
+// #include <UniversalTelegramBot.h>  // Disabled: library not available on PlatformIO
 #include <ArduinoUnit.h>
 #include <USB.h>
 #include <USBHIDKeyboard.h>
@@ -45,7 +45,7 @@ const int LED_PIN = 21;  // Xiao S3 built-in LED
 // ==================== Global Objects ====================
 AsyncWebServer server(80);
 WiFiClientSecure telegramClient;
-UniversalTelegramBot *bot = nullptr;
+// UniversalTelegramBot *bot = nullptr;  // Disabled: library not available on PlatformIO
 USBHIDKeyboard keyboard;
 
 // ==================== State ====================
@@ -166,10 +166,10 @@ void setup() {
   Serial.println("Web server started");
 
   // Initialize Telegram bot if configured
-  if (config.configured && strlen(config.telegram_bot_token) > 0) {
-    bot = new UniversalTelegramBot(config.telegram_bot_token, telegramClient);
-    Serial.println("Telegram bot initialized");
-  }
+  // if (config.configured && strlen(config.telegram_bot_token) > 0) {  // Disabled: library not available
+  //   bot = new UniversalTelegramBot(config.telegram_bot_token, telegramClient);
+  //   Serial.println("Telegram bot initialized");
+  // }
 
   blinkLed(3, 100);
   Serial.println("ESP32 PC Remote ready! USB HID active.");
@@ -178,10 +178,10 @@ void setup() {
 // ==================== Loop ====================
 void loop() {
   // Handle Telegram messages
-  if (bot && millis() - lastHeartbeat > 1000) {
-    handleTelegramMessages();
-    lastHeartbeat = millis();
-  }
+  // if (bot && millis() - lastHeartbeat > 1000) {  // Disabled: library not available
+  //   handleTelegramMessages();
+  //   lastHeartbeat = millis();
+  // }
 
   // Heartbeat LED
   if (millis() - lastHeartbeat > HEARTBEAT_INTERVAL) {
@@ -583,6 +583,8 @@ void handleNotFound(AsyncWebServerRequest *request) {
 }
 
 // ==================== Telegram ====================
+// Disabled: UniversalTelegramBot library not available on PlatformIO
+/*
 void sendTelegramMessage(const String &text) {
   if (!bot || strlen(config.telegram_chat_id) == 0) return;
   
@@ -656,6 +658,7 @@ void handleTelegramMessages() {
     numNewMessages = bot->getUpdates(bot->last_message_received + 1);
   }
 }
+*/
 
 // ==================== Config Persistence ====================
 #include <Preferences.h>
