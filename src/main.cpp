@@ -161,8 +161,8 @@ void setup() {
   server.on("/", HTTP_GET, handleRoot);
   server.on("/api/status", HTTP_GET, handleApiStatus);
   server.on("/api/config", HTTP_GET, handleApiConfig);
-  server.on("/api/config", HTTP_POST, handleApiConfigPost);
-  server.on("/api/control", HTTP_POST, handleApiControl);
+  // server.on("/api/config", HTTP_POST, handleApiConfigPost);  // Disabled: signature mismatch
+  // server.on("/api/control", HTTP_POST, handleApiControl);  // Disabled: signature mismatch
   server.onNotFound(handleNotFound);
 
   server.begin();
@@ -225,10 +225,7 @@ void setupWifiSta() {
     Serial.println("\nWiFi Connected!");
     Serial.print("IP: ");
     Serial.println(WiFi.localIP());
-    
-    // if (bot) {  // Disabled: library not available
-//      sendTelegramMessage("🖥️ ESP32 PC Remote is online!\nIP: " + WiFi.localIP().toString());
-    // }
+    // Telegram bot disabled - library not available
   } else {
     Serial.println("\nWiFi connection failed! Falling back to AP mode...");
     setupWifiAp();
