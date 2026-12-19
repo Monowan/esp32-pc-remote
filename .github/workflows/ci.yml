@@ -29,7 +29,7 @@ jobs:
 
       - name: Merge binaries into single combined.bin
         run: |
-          BUILD_DIR=$(find .pio/build -maxdepth 1 -type d | head -n 1)
+          BUILD_DIR=$(find .pio/build -maxdepth 2 -name "firmware.bin" -exec dirname {} \; | head -n 1)
           BOOTLOADER="$BUILD_DIR/bootloader.bin"
           PARTITIONS="$BUILD_DIR/partitions.bin"
           FIRMWARE="$BUILD_DIR/firmware.bin"
