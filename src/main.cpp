@@ -25,6 +25,7 @@
 // #include <UniversalTelegramBot.h>  // Disabled: library not available on PlatformIO
 // #include <ArduinoUnit.h>  // Disabled: library not available on PlatformIO
 #include <USB.h>
+#include <USBSerial.h>
 #include <USBHIDKeyboard.h>
 
 // ==================== Configuration ====================
@@ -132,7 +133,7 @@ void executeHidCommand(const String &cmd, const String &param) {
 
 // ==================== Setup ====================
 void setup() {
-  Serial.begin(115200);
+  USBSerial.begin(115200);
 
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
@@ -141,18 +142,18 @@ void setup() {
   USB.begin();
   keyboard.begin();
   usbReady = true;
-  Serial.println("USB HID initialized");
+  USBSerial.println("USB HID initialized");
 
   // Load saved configuration
   loadConfig();
 
   // Determine WiFi mode
   if (!config.configured) {
-    Serial.println("No configuration found. Starting Access Point...");
+    USBSerial.println("No configuration found. Starting Access Point...");
     setupWifiAp();
     currentMode = MODE_AP;
   } else {
-    Serial.println("Configuration found. Connecting to WiFi...");
+    USBSerial.println("Configuration found. Connecting to WiFi...");
     setupWifiSta();
     currentMode = MODE_STA;
   }
@@ -166,16 +167,16 @@ void setup() {
 //  server.onNotFound(handleNotFound);
 //
 //  server.begin();
-  Serial.println("Web server started");
+  USBSerial.println("Web server started");
 
   // Initialize Telegram bot if configured
   // if (config.configured && strlen(config.telegram_bot_token) > 0) {  // Disabled: library not available
   //   bot = new UniversalTelegramBot(config.telegram_bot_token, telegramClient);
-  //   Serial.println("Telegram bot initialized");
+  //   USBSerial.println("Telegram bot initialized");
   // }
 
   blinkLed(3, 100);
-  Serial.println("ESP32 PC Remote ready! USB HID active.");
+  USBSerial.println("ESP32 PC Remote ready! USB HID active.");
 }
 
 // ==================== Loop ====================
@@ -204,10 +205,10 @@ void setupWifiAp() {
   WiFi.softAP(apSSID, apPassword);
   IPAddress apIP = WiFi.softAPIP();
   
-  Serial.print("AP SSID: ");
-  Serial.println(apSSID);
-  Serial.print("AP IP: ");
-  Serial.println(apIP);
+  USBSerial.print("AP SSID: ");
+  USBSerial.println(apSSID);
+  USBSerial.print("AP IP: ");
+  USBSerial.println(apIP);
 }
 
 void setupWifiSta() {
@@ -217,17 +218,17 @@ void setupWifiSta() {
   int attempts = 0;
   while (WiFi.status() != WL_CONNECTED && attempts < 20) {
     delay(500);
-    Serial.print(".");
+    USBSerial.print(".");
     attempts++;
   }
   
   if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\nWiFi Connected!");
-    Serial.print("IP: ");
-    Serial.println(WiFi.localIP());
+    USBSerial.println("\nWiFi Connected!");
+    USBSerial.print("IP: ");
+    USBSerial.println(WiFi.localIP());
     // Telegram bot disabled - library not available
   } else {
-    Serial.println("\nWiFi connection failed! Falling back to AP mode...");
+    USBSerial.println("\nWiFi connection failed! Falling back to AP mode...");
     setupWifiAp();
     currentMode = MODE_AP;
   }
@@ -590,7 +591,7 @@ void setupWifiSta() {
 ////  
 //  bool result = bot->sendMessage(config.telegram_chat_id, text, "");
 //  if (!result) {
-//    Serial.println("Failed to send Telegram message");
+//    USBSerial.println("Failed to send Telegram message");
 //  }
 //}
 //
@@ -668,7 +669,7 @@ void setupWifiSta() {
 //  preferences.begin("pc-remote", false);
 //  preferences.putBytes("config", &config, sizeof(config));
 //  preferences.end();
-  Serial.println("Config saved to Preferences");
+  USBSerial.println("Config saved to Preferences");
 }
 
 void loadConfig() {
@@ -677,10 +678,10 @@ void loadConfig() {
   preferences.end();
   
   if (len == 0 || len != sizeof(config)) {
-    Serial.println("No valid config found, using defaults");
+    USBSerial.println("No valid config found, using defaults");
     config = DeviceConfig();
   } else {
-    Serial.println("Config loaded from Preferences");
+    USBSerial.println("Config loaded from Preferences");
   }
 }
 
