@@ -1,0 +1,27 @@
+# PlatformIO
+.pio/
+.build/
+*.map
+
+# Build artifacts
+*.bin
+*.elf
+*.hex
+*.uf2
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config
+*.local
+
+# Logs
+*.log
