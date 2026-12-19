@@ -24,9 +24,9 @@
 #include <ArduinoJson.h>
 // #include <UniversalTelegramBot.h>  // Disabled: library not available on PlatformIO
 // #include <ArduinoUnit.h>  // Disabled: library not available on PlatformIO
-#include <USB.h>
+// #include <USB.h>  // Disabled: USB framework issues
 // #include <Serial.h>  // Disabled: not available
-#include <USBHIDKeyboard.h>
+// #include <USBHIDKeyboard.h>  // Disabled: USB framework issues
 
 // ==================== Configuration ====================
 struct DeviceConfig {
@@ -47,13 +47,13 @@ const int LED_PIN = 21;  // Xiao S3 built-in LED
 // AsyncWebServer server(80);  // Disabled: ESPAsyncWebServer incompatible with ESP32-S3 core
 WiFiClient telegramClient;
 // UniversalTelegramBot *bot = nullptr;  // Disabled: library not available on PlatformIO
-USBHIDKeyboard keyboard;
+// USBHIDKeyboard keyboard;  // Disabled: USB framework issues
 
 // ==================== State ====================
 enum WifiMode { MODE_AP, MODE_STA };
 WifiMode currentMode = MODE_AP;
 
-bool usbReady = false;
+// bool usbReady = false;  // Disabled
 unsigned long lastHeartbeat = 0;
 const unsigned long HEARTBEAT_INTERVAL = 5000;
 
@@ -96,15 +96,15 @@ test(heartbeat_interval_positive) {
 
 // ==================== HID Helpers ====================
 void sendHidMediaKey(uint8_t key) {
-  if (!usbReady) return;
-  keyboard.press(key);
+//   if (!usbReady) return;  // Disabled
+//   keyboard.press(key);  // Disabled
   delay(50);
-  keyboard.release(key);
+//   keyboard.release(key);  // Disabled
 }
 
 void typeText(const String &text) {
-  if (!usbReady) return;
-  keyboard.print(text);
+//   if (!usbReady) return;  // Disabled
+//   keyboard.print(text);  // Disabled
 }
 
 void executeHidCommand(const String &cmd, const String &param) {
@@ -115,17 +115,17 @@ void executeHidCommand(const String &cmd, const String &param) {
   } else if (cmd == "PAUSE") {
     sendHidMediaKey(0xCD);  // Play/Pause
   } else if (cmd == "FULLSCREEN") {
-    keyboard.press(KEY_F11);
+//     keyboard.press(KEY_F11);  // Disabled
     delay(50);
-    keyboard.release(KEY_F11);
+//     keyboard.release(KEY_F11);  // Disabled
   } else if (cmd == "OPEN_VIDEO") {
-    keyboard.press(KEY_LEFT_GUI);
-    keyboard.press('r');
-    keyboard.releaseAll();
+//     keyboard.press(KEY_LEFT_GUI);  // Disabled
+//     keyboard.press('r');  // Disabled
+//     keyboard.releaseAll();  // Disabled
     delay(500);
     typeText(param);
-    keyboard.press(KEY_RETURN);
-    keyboard.release(KEY_RETURN);
+//     keyboard.press(KEY_RETURN);  // Disabled
+//     keyboard.release(KEY_RETURN);  // Disabled
   } else if (cmd == "SHUTDOWN_TIMER") {
     // Timer handled in software
   }
@@ -139,9 +139,9 @@ void setup() {
   digitalWrite(LED_PIN, LOW);
 
   // Initialize USB HID
-  USB.begin();
-  keyboard.begin();
-  usbReady = true;
+//   USB.begin();  // Disabled
+//   keyboard.begin();  // Disabled
+//   usbReady = true;  // Disabled
 //   Serial.println("USB HID initialized");
 
   // Load saved configuration
