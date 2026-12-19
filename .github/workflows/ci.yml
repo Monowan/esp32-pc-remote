@@ -19,13 +19,35 @@ jobs:
           python-version: '3.10'
 
       - name: Install PlatformIO
-        run: pip install platformio
+        run: pip install platformio esptool
 
       - name: Install dependencies
         run: pio lib install
 
       - name: Build firmware
         run: pio run
+
+      - name: Merge binaries into single combined.bin
+        run: |
+          BUILD_DIR=$(find .pio/build -maxdepth 1 -type d | head -n 1)
+          BOOTLOADER="$BUILD_DIR/bootloader.bin"
+          PARTITIONS="$BUILD_DIR/partitions.bin"
+          FIRMWARE="$BUILD_DIR/firmware.bin"
+
+          if [ ! -f "$BOOTLOADER" ] || [ ! -f "$PARTITIONS" ] || [ ! -f "$FIRMWARE" ]; then
+            echo "❌ Missing bin files in $BUILD_DIR"
+            ls -la "$BUILD_DIR"
+            exit 1
+          fi
+
+          esptool.py --chip esp32 merge_bin -o "$BUILD_DIR/combined.bin" \
+            --flash_mode dio \
+            --flash_size 4MB \
+            0x1000 "$BOOTLOADER" \
+            0x8000 "$PARTITIONS" \
+            0x10000 "$FIRMWARE"
+
+          echo "✅ Created combined.bin: $(ls -lh "$BUILD_DIR/combined.bin" | awk '{print $5}')"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -58,6 +80,10 @@ jobs:
           name: Release ${{ github.run_number }}
           body: |
             Firmware build from ${{ github.sha }}
+
+            Includes:
+            - `combined.bin` — single flashable binary (bootloader + partitions + firmware)
+            - Individual `.bin` and `.elf` files for debugging
           files: firmware-bin/**/*
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
