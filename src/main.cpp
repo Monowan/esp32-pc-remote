@@ -563,7 +563,7 @@ void handleApiControl(AsyncWebServerRequest *request) {
     } else {
       respDoc["success"] = false;
       respDoc["error"] = "Missing URL";
-    // }
+    }
   } else if (command == "shutdown_timer") {
     config.shutdown_timer_sec = minutes * 60;
     executeHidCommand("SHUTDOWN_TIMER", String(minutes));
